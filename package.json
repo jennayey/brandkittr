@@ -1,0 +1,17 @@
+{
+  "name": "brandkit",
+  "version": "1.0.0",
+  "description": "Brand guideline generator: upload assets, configure rules, export a polished PDF or HTML deck.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "postinstall": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "express": "^4.21.0",
+    "multer": "^1.4.5-lts.1",
+    "playwright": "^1.48.0",
+    "sharp": "^0.33.5"
+  }
+}

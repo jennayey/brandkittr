@@ -1,0 +1,344 @@
+/* styles.css
+   BrandKit editor: palette + component styles.
+   Layout utilities come from Tailwind via Play CDN in index.html. */
+
+:root {
+  --bk-bg:           #0f1117;
+  --bk-surface:      #181a20;
+  --bk-surface-2:    #22252d;
+  --bk-border:       #2e3139;
+  --bk-text:         #e4e5e8;
+  --bk-text-mid:     #9ca0ab;
+  --bk-text-dim:     #5f6370;
+  --bk-brand:        #6d5cff;
+  --bk-brand-light:  #8577ff;
+  --bk-brand-dim:    #4a3db8;
+  --bk-success:      #34d399;
+  --bk-danger:       #f87171;
+  --bk-warning:      #fbbf24;
+}
+
+body {
+  background: var(--bk-bg);
+  color: var(--bk-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* -- Scrollbar ------------------------------------------------------ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bk-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bk-text-dim); }
+
+/* -- Buttons -------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--bk-brand);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) { background: var(--bk-brand-light); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--bk-text-mid);
+  border: 1px solid var(--bk-border);
+}
+.btn-ghost:hover:not(:disabled) { background: var(--bk-surface-2); color: var(--bk-text); }
+
+.btn-danger {
+  background: transparent;
+  color: var(--bk-danger);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+}
+.btn-danger:hover:not(:disabled) { background: rgba(248, 113, 113, 0.1); }
+
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+/* -- Inputs --------------------------------------------------------- */
+.input, .textarea {
+  width: 100%;
+  padding: 9px 12px;
+  background: var(--bk-surface);
+  border: 1px solid var(--bk-border);
+  border-radius: 6px;
+  color: var(--bk-text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input:focus, .textarea:focus {
+  border-color: var(--bk-brand);
+}
+.textarea { resize: vertical; min-height: 80px; }
+
+.input-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--bk-text-mid);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* -- Tabs ----------------------------------------------------------- */
+.tab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--bk-text-mid);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+}
+.tab-btn:hover { background: var(--bk-surface-2); color: var(--bk-text); }
+.tab-btn.active {
+  background: var(--bk-brand-dim);
+  color: #fff;
+}
+.tab-btn .tab-icon {
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* -- Cards ---------------------------------------------------------- */
+.card {
+  background: var(--bk-surface);
+  border: 1px solid var(--bk-border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.project-card {
+  background: var(--bk-surface);
+  border: 1px solid var(--bk-border);
+  border-radius: 10px;
+  padding: 20px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.project-card:hover {
+  border-color: var(--bk-brand);
+  transform: translateY(-1px);
+}
+.project-card .thumb {
+  width: 100%;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  background: var(--bk-surface-2);
+}
+.project-card .name {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.project-card .date {
+  font-size: 12px;
+  color: var(--bk-text-dim);
+}
+
+/* -- Color swatch input --------------------------------------------- */
+.color-swatch-input {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: 2px solid var(--bk-border);
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+}
+.color-swatch-input::-webkit-color-swatch-wrapper { padding: 0; }
+.color-swatch-input::-webkit-color-swatch { border: none; border-radius: 4px; }
+
+/* -- File upload zone ----------------------------------------------- */
+.upload-zone {
+  border: 2px dashed var(--bk-border);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  color: var(--bk-text-mid);
+  font-size: 13px;
+}
+.upload-zone:hover, .upload-zone.dragover {
+  border-color: var(--bk-brand);
+  background: rgba(109, 92, 255, 0.05);
+}
+
+/* -- Logo / mockup thumbnail ---------------------------------------- */
+.asset-thumb {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--bk-border);
+  background: var(--bk-surface-2);
+}
+.asset-thumb img {
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+  padding: 12px;
+}
+.asset-thumb .asset-label {
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--bk-text-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-top: 1px solid var(--bk-border);
+}
+.asset-thumb .remove-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.asset-thumb:hover .remove-btn { opacity: 1; }
+
+/* -- Editable list (do's / don'ts) ---------------------------------- */
+.editable-list {
+  list-style: none;
+  padding: 0;
+}
+.editable-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--bk-border);
+}
+.editable-list li:last-child { border-bottom: none; }
+.editable-list .item-text {
+  flex: 1;
+  font-size: 13px;
+  color: var(--bk-text);
+  background: none;
+  border: none;
+  outline: none;
+  padding: 4px 0;
+}
+.editable-list .item-remove {
+  color: var(--bk-text-dim);
+  cursor: pointer;
+  font-size: 14px;
+  background: none;
+  border: none;
+  padding: 2px 6px;
+}
+.editable-list .item-remove:hover { color: var(--bk-danger); }
+
+/* -- Color row in editor -------------------------------------------- */
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bk-surface-2);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.color-row .swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.color-row .color-hex {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  color: var(--bk-text-mid);
+  width: 80px;
+}
+.color-row .color-role-input {
+  background: transparent;
+  border: none;
+  color: var(--bk-text);
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+  outline: none;
+}
+
+/* -- Preview frame -------------------------------------------------- */
+.preview-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #fff;
+  border-radius: 6px;
+}
+
+/* -- Toast ---------------------------------------------------------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 10px 18px;
+  background: var(--bk-surface-2);
+  border: 1px solid var(--bk-border);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--bk-text);
+  z-index: 1000;
+  animation: toast-in 0.2s ease;
+}
+.toast.success { border-color: var(--bk-success); }
+.toast.error { border-color: var(--bk-danger); }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* -- Empty state ---------------------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--bk-text-dim);
+}
+.empty-state .icon { font-size: 36px; margin-bottom: 12px; }
+.empty-state p { font-size: 14px; max-width: 280px; margin: 0 auto; }
